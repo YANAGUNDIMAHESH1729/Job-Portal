@@ -33,4 +33,4 @@ npm run dev
 Configure the required environment variables in your backend `.env` file before running the application.
 
 ### Author
-Mahesh
+Yangundi Mahesh
