@@ -10,7 +10,7 @@ const app = express();
 
 // Middlewares
 app.use(cors({
-    origin: ["http://localhost:5173","https://job-portal-sigma-green.vercel.app/"],
+    origin: ["http://localhost:5173","https://job-portal-sigma-green.vercel.app"],
     credentials: true
 }));
 
