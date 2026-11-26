@@ -8,7 +8,9 @@ const {
     getAllJobs,
     getJobById,
     updateJob,
-    deleteJob
+    deleteJob,
+    applyForJob,
+    getMyApplications
 } = require("../controllers/jobController");
 
 const {
@@ -21,6 +23,10 @@ router.post("/", protect, authorizeRoles("recruiter"), createJob);
 
 // Get All Jobs - Public
 router.get("/", getAllJobs);
+
+// Applications - Job seekers only
+router.get("/applications/mine", protect, authorizeRoles("jobseeker"), getMyApplications);
+router.post("/:id/apply", protect, authorizeRoles("jobseeker"), applyForJob);
 
 // Get Single Job - Public
 router.get("/:id", getJobById);

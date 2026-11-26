@@ -1,4 +1,33 @@
 const Job = require("../models/Job");
+const Application = require("../models/Application");
+
+const applyForJob = async (req, res) => {
+  try {
+    const job = await Job.findById(req.params.id);
+    if (!job) return res.status(404).json({ message: "Job not found" });
+    const application = await Application.create({
+      job: job._id,
+      applicant: req.user._id,
+      coverLetter: req.body.coverLetter || "",
+    });
+    return res.status(201).json({ message: "Application submitted successfully", application });
+  } catch (error) {
+    if (error.code === 11000) return res.status(409).json({ message: "You have already applied for this job" });
+    if (error.name === "ValidationError") return res.status(400).json({ message: error.message });
+    return res.status(500).json({ message: error.message });
+  }
+};
+
+const getMyApplications = async (req, res) => {
+  try {
+    const applications = await Application.find({ applicant: req.user._id })
+      .populate({ path: "job", populate: { path: "postedBy", select: "name" } })
+      .sort({ createdAt: -1 });
+    return res.status(200).json({ applications });
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+};
 
 // Create Job
 const createJob = async (req, res) => {
@@ -151,6 +180,8 @@ const deleteJob = async (req, res) => {
 };
 
 module.exports = {
+  applyForJob,
+  getMyApplications,
   createJob,
   getAllJobs,
   getJobById,
