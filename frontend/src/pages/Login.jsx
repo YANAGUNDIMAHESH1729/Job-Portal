@@ -54,7 +54,7 @@ function Login() {
                 elevation={3}
                 sx={{ padding: 4, width: "min(100%, 410px)", borderRadius: 4 }}
             >
-                <Typography variant="h5" textAlign="center" mb={3}>
+                <Typography variant="h5" sx={{ textAlign: "center", mb: 3 }}>
                     Login
                 </Typography>
 
@@ -98,7 +98,7 @@ function Login() {
                         {loading ? "Logging in..." : "Login"}
                     </Button>
 
-                    <Typography textAlign="center" mt={2} color="text.secondary">
+                    <Typography sx={{ textAlign: "center", mt: 3 }} color="text.secondary">
                         New to Workly? <Link to="/register">Create an account</Link>
                     </Typography>
 

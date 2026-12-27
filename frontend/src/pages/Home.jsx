@@ -25,7 +25,10 @@ export default function Home() {
           <Typography sx={{ mt: 3, color: "#8492a6", fontSize: 14 }}>{items.length || "New"} opportunities to explore · Free for job seekers</Typography>
         </Grid>
         <Grid size={{ xs: 12, md: 5 }}><Paper elevation={0} sx={{ p: { xs: 3, md: 4 }, borderRadius: 5, bgcolor: "white", border: "1px solid #e8edf5", transform: { md: "rotate(2deg)" } }}>
-          <Stack direction="row" justifyContent="space-between" alignItems="center" gap={1}><Chip label="Featured opportunity" size="small" color="primary" /><Typography color="text.secondary" fontSize={13}>Just added</Typography></Stack>
+          <Stack direction="row" alignItems="center" flexWrap="wrap" columnGap={1.5} rowGap={1}>
+            <Chip label="Featured opportunity" size="small" color="primary" sx={{ flexShrink: 0 }} />
+            <Typography color="text.secondary" fontSize={13} sx={{ whiteSpace: "nowrap" }}>Just added</Typography>
+          </Stack>
           <Typography variant="h5" fontWeight={800} color="#142b45" sx={{ mt: 3 }}>The right role can change everything.</Typography>
           <Typography color="text.secondary" sx={{ mt: 1 }}>Find a team where your work has room to grow.</Typography>
           <Stack spacing={1.5} sx={{ mt: 3 }}>{["Thoughtful teams", "Roles across industries", "A simpler way to search"].map((label, index) => <Stack key={label} direction="row" alignItems="center" spacing={1.5}><Box sx={{ width: 34, height: 34, flexShrink: 0, borderRadius: 2, display: "grid", placeItems: "center", bgcolor: "#eff5ff", color: "#2563eb", fontWeight: 800 }}>0{index + 1}</Box><Typography fontWeight={600}>{label}</Typography></Stack>)}</Stack>
@@ -36,7 +39,7 @@ export default function Home() {
     <Container maxWidth="lg" sx={{ py: { xs: 5, md: 8 } }}>
       <Stack direction={{ xs: "column", sm: "row" }} alignItems={{ xs: "flex-start", sm: "end" }} justifyContent="space-between" gap={1.5} sx={{ mb: 3 }}>
         <Box><Typography color="primary" fontWeight={700} variant="overline">A good place to start</Typography><Typography variant="h4" fontWeight={800} color="#142b45">Latest opportunities</Typography></Box>
-        <Button component={Link} to="/jobs" endIcon={<ArrowForwardRoundedIcon />}>See all jobs</Button>
+        <Button component={Link} to="/jobs" endIcon={<ArrowForwardRoundedIcon />} sx={{ alignSelf: "center", mt: { sm: 2 } }}>See all jobs</Button>
       </Stack>
       {!items.length ? <Paper variant="outlined" sx={{ p: 4, borderRadius: 3, textAlign: "center", color: "text.secondary" }}>No jobs have been posted yet. Check back soon.</Paper> : <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "repeat(3, minmax(0, 1fr))" }, gap: 2 }}>
         {items.slice(0, 3).map((job) => <Paper key={job._id} component={Link} to={`/jobs/${job._id}`} variant="outlined" sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start", minWidth: 0, p: { xs: 2.5, md: 3 }, minHeight: 170, borderRadius: 3, textDecoration: "none", color: "inherit", transition: ".2s", "&:hover": { borderColor: "primary.main", transform: "translateY(-3px)" } }}>
