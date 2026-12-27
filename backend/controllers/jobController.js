@@ -29,6 +29,39 @@ const getMyApplications = async (req, res) => {
   }
 };
 
+const getApplicantsForRecruiter = async (req, res) => {
+  try {
+    const jobs = await Job.find({ postedBy: req.user._id }).select("_id");
+    const applications = await Application.find({ job: { $in: jobs.map((job) => job._id) } })
+      .populate("applicant", "name email")
+      .populate("job", "title company location")
+      .sort({ createdAt: -1 });
+    return res.status(200).json({ applications });
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+};
+
+const updateApplicationStatus = async (req, res) => {
+  try {
+    const allowedStatuses = ["Submitted", "Reviewed", "Shortlisted", "Rejected"];
+    if (!allowedStatuses.includes(req.body.status)) {
+      return res.status(400).json({ message: "Choose a valid application status" });
+    }
+    const application = await Application.findById(req.params.applicationId).populate("job", "postedBy");
+    if (!application) return res.status(404).json({ message: "Application not found" });
+    if (!application.job) return res.status(404).json({ message: "The job for this application is no longer available" });
+    if (application.job.postedBy.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ message: "You cannot update this application" });
+    }
+    application.status = req.body.status;
+    await application.save();
+    return res.status(200).json({ application });
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+};
+
 // Create Job
 const createJob = async (req, res) => {
   try {
@@ -182,6 +215,8 @@ const deleteJob = async (req, res) => {
 module.exports = {
   applyForJob,
   getMyApplications,
+  getApplicantsForRecruiter,
+  updateApplicationStatus,
   createJob,
   getAllJobs,
   getJobById,
