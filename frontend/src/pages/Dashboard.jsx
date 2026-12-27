@@ -58,16 +58,16 @@ export default function Dashboard() {
       {loading && !items.length ? <Typography color="text.secondary">Loading your jobs…</Typography> : mine.length ? <Stack spacing={1.5}>{mine.map((job) => <Paper key={job._id} variant="outlined" sx={{ p: 2.5, borderRadius: 3 }}>
         <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems={{ sm: "center" }} gap={2}>
           <Stack spacing={0.5} sx={{ minWidth: 0, flex: 1 }}>
-            <Stack direction="row" alignItems="center" flexWrap="wrap" gap={1}>
-              <Typography component={Link} to={`/jobs/${job._id}`} variant="h6" fontWeight={750} sx={{ textDecoration: "none", color: "#142b45", overflowWrap: "anywhere" }}>{job.title}</Typography>
-              <Chip label={job.jobType} size="small" />
-            </Stack>
+            <Typography component={Link} to={`/jobs/${job._id}`} variant="h6" fontWeight={750} sx={{ textDecoration: "none", color: "#142b45", overflowWrap: "anywhere" }}>{job.title}</Typography>
             <Typography color="text.secondary">{job.company} · {job.location}</Typography>
             <Typography variant="body2" color="primary">{applications.filter((application) => application.job?._id === job._id).length} applicants</Typography>
           </Stack>
-          <Stack direction="row" spacing={0.5} alignItems="center" flexShrink={0}>
-            <Button component={Link} to={`/post-job?edit=${job._id}`}>Edit</Button>
-            <Button color="error" startIcon={<DeleteOutlineRoundedIcon />} onClick={() => remove(job._id)}>Delete</Button>
+          <Stack direction={{ xs: "row", sm: "column" }} alignItems={{ sm: "flex-end" }} justifyContent="space-between" spacing={{ xs: 1, sm: 0.5 }} sx={{ flexShrink: 0 }}>
+            <Chip label={job.jobType} size="small" />
+            <Stack direction="row" spacing={0.5}>
+              <Button component={Link} to={`/post-job?edit=${job._id}`}>Edit</Button>
+              <Button color="error" startIcon={<DeleteOutlineRoundedIcon />} onClick={() => remove(job._id)}>Delete</Button>
+            </Stack>
           </Stack>
         </Stack>
       </Paper>)}</Stack> : <Paper variant="outlined" sx={{ p: 5, textAlign: "center", borderRadius: 3 }}><Typography variant="h6" fontWeight={700}>No postings yet</Typography><Typography color="text.secondary" sx={{ mt: 1 }}>Create your first listing and start meeting candidates.</Typography><Button component={Link} to="/post-job" variant="contained" sx={{ mt: 2 }}>Create a job posting</Button></Paper>}
@@ -75,8 +75,8 @@ export default function Dashboard() {
       <Typography variant="h5" fontWeight={750} sx={{ mt: 5, mb: 2 }}>Applicants</Typography>
       {applications.length ? <Stack spacing={1.5}>{applications.map((application) => <Paper key={application._id} variant="outlined" sx={{ p: { xs: 2, md: 2.5 }, borderRadius: 3 }}>
         <Stack direction={{ xs: "column", md: "row" }} justifyContent="space-between" alignItems={{ md: "flex-start" }} gap={2}>
-          <div><Typography variant="h6" fontWeight={750}>{application.applicant?.name || "Candidate"}</Typography><Typography color="text.secondary">{application.applicant?.email} · Applied for {application.job?.title || "Job"}</Typography><Typography variant="body2" color="text.secondary" sx={{ mt: .5 }}>{application.job?.company} · {application.job?.location}</Typography>{application.coverLetter && <Typography sx={{ mt: 1.5, whiteSpace: "pre-wrap", lineHeight: 1.7 }}>{application.coverLetter}</Typography>}</div>
-          <Stack direction="row" alignItems="center" flexWrap="wrap" gap={1.5} sx={{ flexShrink: 0 }}><Chip label={application.status} color={application.status === "Shortlisted" ? "success" : application.status === "Rejected" ? "error" : "primary"} variant="outlined" /><TextField select size="small" label="Update status" value={application.status} disabled={updating === application._id} onChange={(event) => changeStatus(application._id, event.target.value)} sx={{ minWidth: 170 }}>{statuses.map((status) => <MenuItem key={status} value={status}>{status}</MenuItem>)}</TextField></Stack>
+          <Stack spacing={0.5} sx={{ minWidth: 0, flex: 1 }}><Typography variant="h6" fontWeight={750}>{application.applicant?.name || "Candidate"}</Typography><Typography color="text.secondary" sx={{ overflowWrap: "anywhere" }}>{application.applicant?.email} · Applied for {application.job?.title || "Job"}</Typography><Typography variant="body2" color="text.secondary">{application.job?.company} · {application.job?.location}</Typography>{application.coverLetter && <Typography sx={{ mt: 1.5, whiteSpace: "pre-wrap", lineHeight: 1.7 }}>{application.coverLetter}</Typography>}</Stack>
+          <TextField select size="small" label="Application status" value={application.status} disabled={updating === application._id} onChange={(event) => changeStatus(application._id, event.target.value)} sx={{ minWidth: 180, flexShrink: 0 }}>{statuses.map((status) => <MenuItem key={status} value={status}>{status}</MenuItem>)}</TextField>
         </Stack>
       </Paper>)}</Stack> : <Paper variant="outlined" sx={{ p: 4, textAlign: "center", borderRadius: 3 }}><Typography color="text.secondary">No applications yet. New candidates will appear here.</Typography></Paper>}
     </> : <>
