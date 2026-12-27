@@ -24,7 +24,7 @@ export default function Home() {
           </Stack>
           <Typography sx={{ mt: 3, color: "#8492a6", fontSize: 14 }}>{items.length || "New"} opportunities to explore · Free for job seekers</Typography>
         </Grid>
-        <Grid size={{ xs: 12, md: 5 }}><Paper elevation={0} sx={{ p: { xs: 3, md: 4 }, borderRadius: 5, bgcolor: "white", border: "1px solid #e8edf5", transform: { md: "rotate(2deg)" } }}>
+        <Grid size={{ xs: 12, md: 5 }}><Paper elevation={0} sx={{ p: { xs: 3, md: 4 }, borderRadius: 5, bgcolor: "white", border: "1px solid #e8edf5" }}>
           <Stack direction="row" alignItems="center" flexWrap="wrap" columnGap={1.5} rowGap={1}>
             <Chip label="Featured opportunity" size="small" color="primary" sx={{ flexShrink: 0 }} />
             <Typography color="text.secondary" fontSize={13} sx={{ whiteSpace: "nowrap" }}>Just added</Typography>

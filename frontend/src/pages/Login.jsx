@@ -54,7 +54,7 @@ function Login() {
                 elevation={3}
                 sx={{ padding: 4, width: "min(100%, 410px)", borderRadius: 4 }}
             >
-                <Typography variant="h5" sx={{ textAlign: "center", mb: 3 }}>
+                <Typography variant="h5" sx={{ textAlign: "center", mb: 2 }}>
                     Login
                 </Typography>
 
@@ -67,7 +67,7 @@ function Login() {
                         type="email"
                         value={formData.email}
                         onChange={handleChange}
-                        margin="normal"
+                        margin="dense"
                         required
                     />
 
@@ -78,7 +78,7 @@ function Login() {
                         type="password"
                         value={formData.password}
                         onChange={handleChange}
-                        margin="normal"
+                        margin="dense"
                         required
                     />
 
@@ -92,13 +92,13 @@ function Login() {
                         type="submit"
                         fullWidth
                         variant="contained"
-                        sx={{ mt: 3 }}
+                        sx={{ mt: 2 }}
                         disabled={loading}
                     >
                         {loading ? "Logging in..." : "Login"}
                     </Button>
 
-                    <Typography sx={{ textAlign: "center", mt: 3 }} color="text.secondary">
+                    <Typography sx={{ textAlign: "center", mt: 1.5 }} color="text.secondary">
                         New to Workly? <Link to="/register">Create an account</Link>
                     </Typography>
 
